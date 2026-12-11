@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nombre Apellido — Rol / Perfil Profesional</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #11182d;
+      --surface-2: #17203b;
+      --text: #e6ecf8;
+      --muted: #9fb0d0;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: rgba(159, 176, 208, 0.16);
+      --radius: 16px;
+      --maxw: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162344 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px 72px;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    /* Hero / Biografía */
+    .hero {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(17, 24, 45, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-wrap {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: var(--surface-2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .bio {
+      color: var(--text);
+      opacity: 0.92;
+      max-width: 65ch;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07111f;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Secciones */
+    section {
+      margin-top: 28px;
+      background: rgba(17, 24, 45, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Experiencia */
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .item {
+      padding-left: 16px;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .item-date {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Grid de Proyectos */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Habilidades */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Formación */
+    .edu-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .avatar-wrap {
+        margin: 0 auto;
+      }
+
+      .bio {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      section {
+        padding: 22px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- ENCABEZADO / BIOGRAFÍA -->
+    <header class="hero">
+      <div class="avatar-wrap">
+        <!-- Coloca tu foto en assets/foto.jpg o cambia la ruta -->
+        <img
+          src="assets/foto.jpg"
+          alt="Foto de perfil de Nombre Apellido"
+          onerror="this.style.display='none';"
+        />
+      </div>
+
+      <div>
+        <span class="badge">Disponible / Abierto a oportunidades</span>
+        <h1>Nombre Apellido</h1>
+        <p class="subtitle">Título o especialidad principal · Ciudad, País</p>
+        <p class="bio">
+          Escribe aquí un resumen breve y claro (2–3 líneas) sobre lo que haces, qué problemas
+          resuelves y qué tipo de proyectos o roles te interesan.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:tu.correo@ejemplo.com">Contacto</a>
+          <a class="btn btn-secondary" href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <!-- Si subes tu PDF al repo, por ejemplo assets/cv.pdf, descomenta la siguiente línea -->
+          <!-- <a class="btn btn-secondary" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">Descargar CV (PDF)</a> -->
+        </div>
+      </div>
+    </header>
+
+    <!-- EXPERIENCIA -->
+    <section aria-labelledby="exp-title">
+      <h2 id="exp-title">Experiencia</h2>
+      <div class="timeline">
+        <article class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Puesto Actual</span> ·
+              <span class="item-company">Nombre de la Empresa</span>
+            </div>
+            <span class="item-date">Mes Año – Presente</span>
+          </div>
+          <p>
+            Describe brevemente tus principales responsabilidades e impacto medible en el rol.
+          </p>
+        </article>
+
+        <article class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Puesto Anterior</span> ·
+              <span class="item-company">Nombre de la Empresa</span>
+            </div>
+            <span class="item-date">Mes Año – Mes Año</span>
+          </div>
+          <p>
+            Resume logros clave, sistemas construidos o mejoras operativas relevantes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section aria-labelledby="proj-title">
+      <h2 id="proj-title">Proyectos destacados</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <h3>Nombre del Proyecto 1</h3>
+            <p>
+              Explicación concisa de qué resuelve el proyecto, cómo está construido y qué resultado aporta.
+            </p>
+            <div class="tags">
+              <span class="tag">Tecnología 1</span>
+              <span class="tag">Tecnología 2</span>
+              <span class="tag">Tecnología 3</span>
+            </div>
+          </div>
+          <a class="card-link" href="https://github.com/tu-usuario/proyecto-1" target="_blank" rel="noopener noreferrer">
+            Ver repositorio →
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Nombre del Proyecto 2</h3>
+            <p>
+              Otro proyecto relevante, herramienta, análisis o demo en vivo que respalde tu perfil.
+            </p>
+            <div class="tags">
+              <span class="tag">Herramienta A</span>
+              <span class="tag">Herramienta B</span>
+            </div>
+          </div>
+          <a class="card-link" href="https://github.com/tu-usuario/proyecto-2" target="_blank" rel="noopener noreferrer">
+            Ver repositorio →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">Habilidades y herramientas</h2>
+      <div class="skills-list">
+        <span class="skill-pill">Habilidad 1</span>
+        <span class="skill-pill">Habilidad 2</span>
+        <span class="skill-pill">Habilidad 3</span>
+        <span class="skill-pill">Habilidad 4</span>
+        <span class="skill-pill">Habilidad 5</span>
+        <span class="skill-pill">Habilidad 6</span>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section aria-labelledby="edu-title">
+      <h2 id="edu-title">Formación</h2>
+      <div class="edu-item">
+        <div>
+          <div class="item-title">Grado / Licenciatura / Diplomado</div>
+          <div class="item-company">Nombre de la Institución</div>
+        </div>
+        <span class="item-date">Año – Año</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Nombre Apellido · Publicado con GitHub Pages</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
